@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Champagne Familietrip 🥂</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --champagne: #f7e7ce;
+            --gold: #c9a84c;
+            --dark-gold: #9a7b3a;
+            --dark-green: #2d4a3e;
+            --mid-green: #3d6b5a;
+            --cream: #faf6f0;
+        }
+
+        body { font-family: 'Inter', sans-serif; background: var(--cream); color: #1a1a1a; }
+        h1, h2, h3, h4, h5 { font-family: 'Playfair Display', serif; }
+
+        /* NAV */
+        .navbar { background: var(--dark-green); position: sticky; top: 0; z-index: 100; }
+        .navbar-brand { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--gold) !important; }
+        .nav-link { color: var(--champagne) !important; font-size: 0.82rem; }
+        .nav-link:hover { color: var(--gold) !important; }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(160deg, var(--dark-green) 0%, var(--mid-green) 60%, #4a7c68 100%);
+            padding: 5rem 1rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.15) 0%, transparent 70%);
+        }
+        .hero h1 { font-size: 3rem; color: var(--gold); margin-bottom: 0.4rem; }
+        .hero .subtitle { color: var(--champagne); opacity: 0.85; font-size: 1.1rem; }
+        .hero .hotel-tag { color: var(--champagne); opacity: 0.55; font-size: 0.85rem; margin-top: 1.2rem; }
+        .bubble { display: inline-block; font-size: 3.5rem; animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+        /* SECTIONS */
+        .section-cream { background: var(--cream); padding: 4rem 0; }
+        .section-white { background: white; padding: 4rem 0; }
+        .section-warm  { background: #fdf4e7; padding: 4rem 0; }
+
+        .section-title { text-align: center; margin-bottom: 2.5rem; }
+        .section-title h2 { font-size: 2rem; color: var(--dark-green); }
+        .section-title h2::after {
+            content: ''; display: block; width: 50px; height: 3px;
+            background: var(--gold); margin: 0.5rem auto 0; border-radius: 2px;
+        }
+        .section-title p { color: #999; margin-top: 0.3rem; font-size: 0.9rem; }
+
+        /* CARDS */
+        .card { border: none; border-radius: 14px; box-shadow: 0 3px 15px rgba(0,0,0,0.07); transition: transform .2s, box-shadow .2s; }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.11); }
+        .card-head { background: var(--dark-green); color: var(--gold); padding: 0.9rem 1.4rem; border-radius: 14px 14px 0 0; font-size: 0.95rem; font-weight: 500; }
+
+        /* WEATHER */
+        .weather-wrap { background: linear-gradient(135deg, var(--dark-green), var(--mid-green)); border-radius: 16px; padding: 1.8rem; color: white; }
+        .weather-day { background: rgba(255,255,255,0.1); border-radius: 10px; padding: 0.9rem 0.5rem; flex: 1; min-width: 75px; text-align: center; }
+        .w-temp { font-size: 1.4rem; font-weight: 700; color: var(--gold); }
+        .w-icon { font-size: 1.9rem; margin: 0.2rem 0; }
+
+        /* DISTANCE */
+        .distance-wrap { background: linear-gradient(135deg, var(--gold), var(--dark-gold)); border-radius: 16px; padding: 2rem; color: white; text-align: center; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+        .distance-km { font-size: 3.5rem; font-family: 'Playfair Display', serif; font-weight: 700; line-height: 1; }
+        .btn-ghost { background: rgba(255,255,255,0.15); color: white; border: 2px solid rgba(255,255,255,0.45); padding: 0.6rem 1.5rem; border-radius: 30px; text-decoration: none; font-size: 0.85rem; display: inline-block; transition: background .2s; }
+        .btn-ghost:hover { background: rgba(255,255,255,0.28); color: white; }
+
+        /* HOUSE CARDS */
+        .house-card { border-left: 4px solid var(--gold); padding: 0.85rem 1.1rem; margin-bottom: 0.8rem; background: white; border-radius: 0 8px 8px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .house-card.sm { border-left-color: var(--mid-green); }
+        .house-card h5 { margin: 0 0 0.2rem; font-size: 0.95rem; color: var(--dark-green); }
+        .house-card p { margin: 0 0 0.5rem; font-size: 0.82rem; color: #666; }
+        .house-contact { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.4rem; padding-top: 0.4rem; border-top: 1px solid #f0f0f0; }
+        .contact-link { font-size: 0.75rem; color: #999; text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; transition: color .2s; }
+        .contact-link:hover { color: var(--gold); }
+        .contact-link i { font-size: 0.7rem; }
+
+        /* LISTS */
+        .dot-list { list-style: none; padding: 0; margin: 0; }
+        .dot-list li { padding: 0.45rem 0 0.45rem 1.2rem; position: relative; border-bottom: 1px solid #f0f0f0; font-size: 0.9rem; }
+        .dot-list li:last-child { border-bottom: none; }
+        .dot-list li::before { content: '●'; color: var(--gold); position: absolute; left: 0; font-size: 0.45rem; top: 0.75rem; }
+
+        /* BADGES */
+        .badge-gold  { background: var(--gold);  color: white;   padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.7rem; font-weight: 500; }
+        .badge-green { background: #e8f5e9; color: #2e7d32; padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.7rem; font-weight: 500; }
+
+        /* TIP BOX */
+        .tip-box { background: #fdf9f0; border-left: 4px solid var(--gold); padding: 0.9rem 1.2rem; border-radius: 0 8px 8px 0; font-size: 0.88rem; margin: 1rem 0; }
+
+        /* BUTTONS */
+        .btn-dark-green { background: var(--dark-green); color: white; border: none; padding: 0.7rem 1.8rem; border-radius: 30px; text-decoration: none; display: inline-block; font-size: 0.9rem; transition: background .2s; }
+        .btn-dark-green:hover { background: var(--gold); color: white; }
+        .btn-outline-green { background: transparent; color: var(--dark-green); border: 2px solid var(--dark-green); padding: 0.6rem 1.6rem; border-radius: 30px; text-decoration: none; display: inline-block; font-size: 0.9rem; transition: all .2s; }
+        .btn-outline-green:hover { background: var(--dark-green); color: white; }
+
+        /* SUBHEADING */
+        .sub-heading { font-family: 'Playfair Display', serif; color: var(--dark-green); font-size: 1.3rem; margin-bottom: 0.4rem; }
+
+        /* DAY PLAN */
+        .day-card {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            background: white;
+            height: 100%;
+        }
+        .day-header {
+            padding: 1.2rem 1.5rem;
+            color: white;
+        }
+        .day-header.thu { background: linear-gradient(135deg, #5a7a6e, var(--mid-green)); }
+        .day-header.fri { background: linear-gradient(135deg, var(--dark-green), #2d6a4f); }
+        .day-header.sat { background: linear-gradient(135deg, var(--dark-gold), var(--gold)); }
+        .day-header.sun { background: linear-gradient(135deg, #5a7a6e, var(--mid-green)); }
+        .day-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; opacity: 0.75; margin-bottom: 0.1rem; }
+        .day-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin: 0; }
+        .day-sub   { font-size: 0.8rem; opacity: 0.7; margin-top: 0.2rem; }
+        .timeline  { padding: 1.2rem 1.5rem; }
+        .tl-item   { display: flex; gap: 1rem; padding-bottom: 1rem; position: relative; }
+        .tl-item:not(:last-child)::after {
+            content: ''; position: absolute; left: 1.9rem; top: 2.2rem; bottom: 0;
+            width: 2px; background: #f0f0f0;
+        }
+        .tl-time   { min-width: 3.5rem; font-size: 0.72rem; color: var(--gold); font-weight: 600; padding-top: 0.15rem; }
+        .tl-dot    { width: 1.4rem; height: 1.4rem; min-width: 1.4rem; border-radius: 50%; background: var(--dark-green); display: flex; align-items: center; justify-content: center; margin-top: 0.05rem; }
+        .tl-dot i  { font-size: 0.55rem; color: white; }
+        .tl-body   { flex: 1; }
+        .tl-title  { font-weight: 600; font-size: 0.88rem; color: var(--dark-green); margin-bottom: 0.1rem; }
+        .tl-desc   { font-size: 0.78rem; color: #888; margin: 0; line-height: 1.4; }
+        .tl-tip    { display: inline-block; background: #fdf9f0; border: 1px solid #f0d080; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.72rem; color: var(--dark-gold); margin-top: 0.3rem; }
+
+        /* FOOTER */
+        footer { background: var(--dark-green); color: var(--champagne); text-align: center; padding: 2rem; font-size: 0.85rem; }
+        footer span { color: var(--gold); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .distance-km { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="#">🥂 Champagne</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"
+                style="border-color:var(--gold);">
+            <span style="filter:invert(1)" class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav ms-auto gap-1">
+                <li class="nav-item"><a class="nav-link" href="#planning">Planning</a></li>
+                <li class="nav-item"><a class="nav-link" href="#weer">Weer</a></li>
+                <li class="nav-item"><a class="nav-link" href="#hotel">Hotel</a></li>
+                <li class="nav-item"><a class="nav-link" href="#reims">Reims</a></li>
+                <li class="nav-item"><a class="nav-link" href="#epernay">Épernay</a></li>
+                <li class="nav-item"><a class="nav-link" href="#eten">Eten & Drinken</a></li>
+                <li class="nav-item"><a class="nav-link" href="#huizen">Champagnehuizen</a></li>
+                <li class="nav-item"><a class="nav-link" href="#reserveren">Reserveren</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="position-relative">
+        <div class="bubble">🥂</div>
+        <h1>Champagne Familietrip</h1>
+        <p class="subtitle">Reims &nbsp;·&nbsp; Épernay &nbsp;·&nbsp; Champagne</p>
+        <p class="hotel-tag"><i class="fas fa-map-marker-alt me-1"></i> La Fermette Champenoise · Jonquery</p>
+    </div>
+</section>
+
+<!-- DAG PLANNING -->
+<section class="section-white" id="planning">
+    <div class="container">
+        <div class="section-title">
+            <h2>Dagplanning</h2>
+            <p>Donderdag en zondag zijn reisdagen · twee volle dagen Champagne</p>
+        </div>
+        <div class="row g-4">
+
+            <!-- DONDERDAG -->
+            <div class="col-md-6 col-lg-3">
+                <div class="day-card">
+                    <div class="day-header thu">
+                        <div class="day-label">Dag 1</div>
+                        <div class="day-title">Donderdag</div>
+                        <div class="day-sub">🚗 Reisdag heen</div>
+                    </div>
+                    <div class="timeline">
+                        <div class="tl-item">
+                            <div class="tl-time">08:00</div>
+                            <div class="tl-dot"><i class="fas fa-car"></i></div>
+                            <div class="tl-body">
+                                <div class="tl-title">Vertrek Amsterdam</div>
+                                <p class="tl-desc">~4,5 uur rijden via A2/E19 richting Reims</p>
+                            </div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-time">12:30</div>
+                            <div class="tl-dot"><i class="fas fa-coffee"></i></div>
+                            <div class="tl-body">
+                                <div class="tl-title">Eerste stop: Reims</div>
+                                <p class="tl-desc">Lunch in de stad, wandel kort langs de kathedraal</p>
+                            </div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-time">15:00</div>
+                            <div class="tl-dot"><i class="fas fa-home"></i></div>
+                            <div class="tl-body">
+                                <div class="tl-title">Inchecken hotel</div>
+                                <p class="tl-desc">La Fermette Champenoise, Jonquery — uitpakken & settelen</p>
+                            </div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-time">17:30</div>
+                            <div class="tl-dot"><i class="fas fa-wine-glass"></i></div>
+                            <div class="tl-body">
+                                <div class="tl-title">Eerste glas champagne</div>
+                                <p class="tl-desc">Aperitief bij het hotel of een rustig borrelplekje in de omgeving</p>
+                                <span class="tl-tip">🥂 La Frigousse in Ay is een aanrader voor de eerste avond</span>
+                            </div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-time">19:30</div>
+                            <div class="tl-dot"><i class="fas fa-utensils"></i></div>
+                            <div class="tl-body">
+                                <div class="tl-title">Diner</div>
+                                <p class="tl-desc">Rustig diner bij Why Not (Épernay) of La Cave à Champagne</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VRIJDAG -->
+            <div class="col-md-6 col-lg-3">
+                <div class="day-card">
+                    <div class="day-header fri">
+                        <div class="day-label">Dag 2</div>
+                        <div class="day-title">Vrijdag</div>
+                        <div class="day-sub">🏛️ Dag van Reims</div>
+                    </div>
+                    <div class="timeline">
+                        <div class="tl-item">
+                            <div class="tl-time">09:00</div>
+                            <div class="tl-dot"><i class="fas fa-landmark"></i></div>
+                            <div class="tl-body">
+                                <div class="tl-title">Notre-Dame de Reims</div>
+                                <p class="tl-desc">Gotische kathedraal + Palais du Tau. Plan 1,5 uur voor beide.</p>
+                            </div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-time">10:30</div>
+                            <div class="tl-dot"><i class="fas fa-store"></i></div>
+                            <div class="tl-body">
+                                <div class="tl-title">Halles Bouligrin</div>
+                                <p class="tl-desc">Overdekte markthal — vers fruit, kaas, producten van de streek</p>
+                            </div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-time">12:30</div>
+                            <div class="tl-dot"><i class="fas fa-utensils"></i></div>
+                            <div class="tl-body">
+                                <div class="tl-title">Lunch Reims</div>
+                                <p class="tl-desc">Le Jardin Brasserie of Mozza Rémois</p>
+                            </div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-time">14:00</div>
+                            <div class="tl-dot"><i class="fas fa-glass-cheers"></i></div>
+                            <div class="tl-body">
+                                <div class="tl-title">Champagnehuis tour</div>
+                                <p class="tl-desc">Kies één groot huis: Pommery (kunst), Ruinart (oudste, tuinen) of Taittinger (kalkgrotten)</p>
+                                <span class="tl-tip">Reserveer vooraf! ~1,5 uur</span>
+                            </div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-time">16:30</div>
+                            <div class="tl-dot"><i class="fas fa-walking"></i></div>
+                            <div class="tl-body">
+                                <div class="tl-title">Château Perrier</div>
+                                <p class="tl-desc">Champagnemuseum in art nouveau villa</p>
+                            </div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-time">19:30</div>
+                            <div class="tl-dot"><i class="fas fa-utensils"></i></div>
+                            <div class="tl-body">
+                                <div class="tl-title">Diner Reims</div>
+                                <p class="tl-desc">Brasserie Excelsior of L'Atelier Entrecôte et Volaille</p>
+                            </div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-time">21:30</div>
+                            <div class="tl-dot"><i class="fas fa-music"></i></div>
+                            <div class="tl-body">
+                                <div class="tl-title">Nacht Reims (optioneel)</div>
+                                <p class="tl-desc">Bar Clos voor een borrel, of doorstappen bij Videoclub of Le Clos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ZATERDAG -->
+            <div class="col-md-6 col-lg-3">
+                <div class="day-card">
+                    <div class="day-header sat">
+                        <div class="day-label">Dag 3</div>
+                        <div class="day-title">Zaterdag</div>
+                        <div class="day-sub">🍾 Dag van Épernay</div>
+                    </div>
+                    <div class="timeline">
+                        <div class="tl-item">
+                            <div class="tl-time">09:30</div>
+                            <div class="tl-dot"><i class="fas fa-road"></i></div>
+                            <div class="tl-body">
+                                <div class="tl-title">Avenue de Champagne</div>
+                                <p class="tl-desc">Wandel over de beroemdste champagnelaan ter wereld</p>
+                            </div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-time">10:30</div>
+                            <div class="tl-dot"><i class="fas fa-glass-cheers"></i></div>
+                            <div class="tl-body">
+                                <div class="tl-title">Tour groot huis Épernay</div>
+                                <p class="tl-desc">Moët & Chandon, Mercier (treintje!) of Perrier-Jouët</p>
+                                <span class="tl-tip">Reserveer vooraf!</span>
+                            </div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-time">12:30</div>
+                            <div class="tl-dot"><i class="fas fa-utensils"></i></div>
+                            <div class="tl-body">
+                                <div class="tl-title">Lunch Épernay</div>
+                                <p class="tl-desc">La Cave à Champagne of Why Not</p>
+                            </div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-time">14:00</div>
+                            <div class="tl-dot"><i class="fas fa-car"></i></div>
+                            <div class="tl-body">
+                                <div class="tl-title">Route Touristique du Champagne</div>
+                                <p class="tl-desc">Hautvillers (Dom Pérignon!) → Ay → Champillon. Prachtige route langs wijngaarden.</p>
+                            </div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-time">15:30</div>
+                            <div class="tl-dot"><i class="fas fa-wine-glass"></i></div>
+                            <div class="tl-body">
+                                <div class="tl-title">Klein huis proeverij</div>
+                                <p class="tl-desc">G. Tribaut (Hautvillers) of Gobillard et Fils — gezellig en persoonlijk</p>
+                            </div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-time">17:00</div>
+                            <div class="tl-dot"><i class="fas fa-beer"></i></div>
+                            <div class="tl-body">
+                                <div class="tl-title">Borrel bij La Frigousse</div>
+                                <p class="tl-desc">Ay — meest aangeraden borrelspot van de hele streek</p>
+                                <span class="tl-tip">⭐ Niet overslaan!</span>
+                            </div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-time">19:30</div>
+                            <div class="tl-dot"><i class="fas fa-utensils"></i></div>
+                            <div class="tl-body">
+                                <div class="tl-title">Afsluitend diner</div>
+                                <p class="tl-desc">Château de Sacy (chic) of terug naar Reims/Épernay</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ZONDAG -->
+            <div class="col-md-6 col-lg-3">
+                <div class="day-card">
+                    <div class="day-header sun">
+                        <div class="day-label">Dag 4</div>
+                        <div class="day-title">Zondag</div>
+                        <div class="day-sub">🚗 Reisdag terug</div>
+                    </div>
+                    <div class="timeline">
+                        <div class="tl-item">
+                            <div class="tl-time">08:30</div>
+                            <div class="tl-dot"><i class="fas fa-coffee"></i></div>
+                            <div class="tl-body">
+                                <div class="tl-title">Ontbijt & uitchecken</div>
+                                <p class="tl-desc">Rustig ontbijten, koffers inpakken, uitchecken bij La Fermette</p>
+                            </div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-time">10:00</div>
+                            <div class="tl-dot"><i class="fas fa-shopping-bag"></i></div>
+                            <div class="tl-body">
+                                <div class="tl-title">Laatste stop: champagne kopen</div>
+                                <p class="tl-desc">Trésors de Champagne (Reims) of rechtstreeks bij een boer — flessen mee naar huis</p>
+                                <span class="tl-tip">Let op: veel huizen dicht op zondag!</span>
+                            </div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-time">11:00</div>
+                            <div class="tl-dot"><i class="fas fa-car"></i></div>
+                            <div class="tl-body">
+                                <div class="tl-title">Vertrek richting Amsterdam</div>
+                                <p class="tl-desc">~4,5 uur rijden, aankomst Amsterdam ~15:30</p>
+                            </div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-time">15:30</div>
+                            <div class="tl-dot"><i class="fas fa-home"></i></div>
+                            <div class="tl-body">
+                                <div class="tl-title">Thuis in Amsterdam</div>
+                                <p class="tl-desc">Met volle koffers, mooie herinneringen en genoeg champagne voor weken 🥂</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- end row -->
+    </div>
+</section>
+
+<!-- WEER & AFSTAND -->
+<section class="section-cream" id="weer">
+    <div class="container">
+        <div class="section-title">
+            <h2>Weer & Route</h2>
+        </div>
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-8">
+                <div class="weather-wrap h-100">
+                    <h5 style="color:var(--gold); margin-bottom:1.2rem;">
+                        <i class="fas fa-cloud-sun me-2"></i> Weersvoorspelling Reims — 7 dagen
+                    </h5>
+                    <div id="w-loading" class="text-center py-3">
+                        <div class="spinner-border text-light" role="status"></div>
+                        <p style="opacity:.6; margin-top:.8rem; font-size:.85rem;">Weer ophalen...</p>
+                    </div>
+                    <div id="w-days" class="d-flex flex-wrap gap-2" style="display:none!important;"></div>
+                    <div id="w-error" style="display:none; opacity:.6; font-size:.85rem;">Kon het weer niet laden. Vernieuw de pagina.</div>
+                    <p id="w-source" style="display:none; font-size:.7rem; opacity:.4; margin-top:1rem;">Bron: Open-Meteo · Reims, Frankrijk</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="distance-wrap">
+                    <i class="fas fa-map-marker-alt" style="font-size:1.8rem; opacity:.8; margin-bottom:.8rem;"></i>
+                    <p style="opacity:.85; font-size:.85rem; margin-bottom:.3rem;">Afstand tot hotel</p>
+                    <div class="distance-km" id="dist-num">--</div>
+                    <p style="opacity:.7; font-size:.8rem; margin:.2rem 0 .3rem;" id="dist-unit">km hemelsbreed</p>
+                    <p style="opacity:.55; font-size:.75rem; margin-bottom:1.5rem;" id="dist-info">Locatie ophalen...</p>
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=La+Fermette+Champenoise,+Jonquery,+France&travelmode=driving"
+                       target="_blank" class="btn-ghost">
+                        <i class="fas fa-directions me-1"></i> Route openen
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOTEL -->
+<section class="section-white" id="hotel">
+    <div class="container">
+        <div class="section-title">
+            <h2>Ons Hotel</h2>
+            <p>La Fermette Champenoise · Jonquery</p>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card overflow-hidden">
+                    <div class="row g-0">
+                        <div class="col-md-5">
+                            <iframe src="https://maps.google.com/maps?q=Jonquery,+Marne,+France&output=embed&z=12"
+                                style="width:100%;height:300px;border:none;" loading="lazy"></iframe>
+                        </div>
+                        <div class="col-md-7">
+                            <div class="card-body p-4">
+                                <h3 style="color:var(--dark-green);">La Fermette Champenoise</h3>
+                                <p style="color:var(--gold); font-size:.88rem;">
+                                    <i class="fas fa-map-marker-alt me-1"></i> Jonquery, Marne, Champagne
+                                </p>
+                                <hr>
+                                <p style="font-size:.9rem; color:#555;">
+                                    Een charmante fermette midden in de Champagnestreek, omgeven door wijngaarden.
+                                    Perfecte uitvalsbasis voor zowel Reims als Épernay.
+                                </p>
+                                <div class="d-flex gap-2 flex-wrap mt-3">
+                                    <a href="https://www.google.com/maps/dir/?api=1&destination=La+Fermette+Champenoise,+Jonquery,+France&travelmode=driving"
+                                       target="_blank" class="btn-dark-green">
+                                        <i class="fas fa-directions me-1"></i> Route
+                                    </a>
+                                    <a href="https://www.google.com/search?q=La+Fermette+Champenoise+Jonquery"
+                                       target="_blank" class="btn-outline-green">
+                                        <i class="fas fa-search me-1"></i> Zoek op
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- REIMS -->
+<section class="section-warm" id="reims">
+    <div class="container">
+        <div class="section-title">
+            <h2>Reims</h2>
+            <p>Stad van de kathedraal en champagne</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-head"><i class="fas fa-landmark me-2"></i> Bezienswaardigheden</div>
+                    <div class="card-body p-4">
+                        <ul class="dot-list">
+                            <li><strong>Notre-Dame de Reims</strong> — Gotische kathedraal, kroning van Franse koningen, UNESCO</li>
+                            <li><strong>Palais du Tau</strong> — Voormalig aartsbisschoppelijk paleis, naast de kathedraal</li>
+                            <li><strong>Halles Bouligrin</strong> — Prachtige overdekte markthal uit 1929</li>
+                            <li><strong>Château Perrier</strong> — Champagnemuseum in een art nouveau villa</li>
+                            <li><strong>Carnegie Bibliotheek</strong> — Indrukwekkend art nouveau gebouw</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-head"><i class="fas fa-glass-cheers me-2"></i> Champagnehuizen Reims</div>
+                    <div class="card-body p-4">
+                        <ul class="dot-list">
+                            <li><strong>Vranken Pommery</strong> — Bijna een museum, imposant gebouw vol kunst</li>
+                            <li><strong>Ruinart</strong> — Oudste champagnehuis ter wereld · prachtige tuinen · terras</li>
+                            <li><strong>Taittinger</strong> — Indrukwekkende kalkgrotten als kelders</li>
+                            <li><strong>Veuve Clicquot</strong> — Terras waar je kunt eten</li>
+                            <li><strong>G.H. Mumm</strong> — Centraal gelegen, klassieke tour</li>
+                        </ul>
+                        <div class="tip-box">
+                            <i class="fas fa-info-circle" style="color:var(--gold)"></i>
+                            Tours: <strong>€35–€70</strong> incl. champagneglazen. Reserveer vooraf!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EPERNAY -->
+<section class="section-white" id="epernay">
+    <div class="container">
+        <div class="section-title">
+            <h2>Épernay</h2>
+            <p>Wereldhoofdstad van champagne</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-head"><i class="fas fa-route me-2"></i> Must-dos</div>
+                    <div class="card-body p-4">
+                        <ul class="dot-list">
+                            <li><strong>Avenue de Champagne</strong> — Beroemdste champagnelaan ter wereld</li>
+                            <li><strong>Moët & Chandon</strong> — Het bekendste champagnehuis ter wereld</li>
+                            <li><strong>Perrier-Jouët</strong> — Mooi terras, art nouveau decor</li>
+                            <li><strong>De Castellane</strong> — Gebouw met torentje, indrukwekkende kelders</li>
+                            <li><strong>Mercier</strong> — Met een treintje door de kelders</li>
+                            <li><strong>Route Touristique du Champagne</strong> — Langs wijngaarden en pittoreske dorpjes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-head"><i class="fas fa-map-marked-alt me-2"></i> Omgeving Épernay</div>
+                    <div class="card-body p-4">
+                        <ul class="dot-list">
+                            <li><strong>Hautvillers</strong> — Geboortedorp van Dom Pérignon, schilderachtig dorpje</li>
+                            <li><strong>Champillon</strong> — Panoramisch uitzicht over de Marnvallei</li>
+                            <li><strong>Boursault</strong> — Château de Boursault, prachtig kasteel tussen wijngaarden</li>
+                            <li><strong>Ay</strong> — Gezellig dorpje, La Frigousse (borrel, sterk aangeraden!)</li>
+                            <li><strong>Chouilly</strong> — Champagne Juliette Petret (goede reviews)</li>
+                        </ul>
+                        <div class="tip-box">
+                            <i class="fas fa-car" style="color:var(--gold)"></i>
+                            De omgeving rijdt je comfortabel in een halve dag langs.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ETEN & DRINKEN -->
+<section class="section-warm" id="eten">
+    <div class="container">
+        <div class="section-title"><h2>Eten & Drinken</h2></div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-head"><i class="fas fa-utensils me-2"></i> Restaurants</div>
+                    <div class="card-body p-4">
+                        <p style="font-size:.75rem; color:var(--gold); font-weight:600; text-transform:uppercase; letter-spacing:1px;">Reims</p>
+                        <ul class="dot-list">
+                            <li><strong>L'Atelier Entrecôte et Volaille</strong></li>
+                            <li><strong>Le Jardin Brasserie</strong></li>
+                            <li><strong>Mozza Rémois</strong></li>
+                            <li><strong>Brasserie Excelsior</strong></li>
+                        </ul>
+                        <p style="font-size:.75rem; color:var(--gold); font-weight:600; text-transform:uppercase; letter-spacing:1px; margin-top:1rem;">Épernay</p>
+                        <ul class="dot-list">
+                            <li><strong>La Cave à Champagne</strong> — Traditioneel Frans</li>
+                            <li><strong>Why Not</strong></li>
+                        </ul>
+                        <p style="font-size:.75rem; color:var(--gold); font-weight:600; text-transform:uppercase; letter-spacing:1px; margin-top:1rem;">Omgeving</p>
+                        <ul class="dot-list">
+                            <li><strong>Château de Sacy</strong> — Lunch, prijzig, eventueel alleen een drankje</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-head"><i class="fas fa-wine-glass me-2"></i> Borrel & Bars</div>
+                    <div class="card-body p-4">
+                        <ul class="dot-list">
+                            <li><strong>Bar Clos</strong> — Reims</li>
+                            <li><strong>#Brut</strong> — Épernay, op de Avenue de Champagne</li>
+                            <li><strong>La Frigousse</strong> — Ay <span class="badge-gold ms-1">⭐ Sterk aangeraden</span></li>
+                            <li><strong>au 36</strong> — Hautvillers, champagneproeverij + borrel</li>
+                        </ul>
+                        <div class="tip-box mt-3">
+                            <i class="fas fa-star" style="color:var(--gold)"></i>
+                            <strong>La Frigousse</strong> in Ay is door velen aangeraden — niet overslaan!
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-head"><i class="fas fa-music me-2"></i> Dansen</div>
+                    <div class="card-body p-4">
+                        <ul class="dot-list">
+                            <li><strong>Videoclub</strong> — Reims</li>
+                            <li><strong>Le Clos</strong> — Reims</li>
+                        </ul>
+                        <div style="text-align:center; margin-top:2.5rem; padding:1.5rem; background:#fdf9f0; border-radius:12px;">
+                            <span style="font-size:2.5rem;">💃🕺</span>
+                            <p style="margin:.5rem 0 0; font-size:.82rem; color:#aaa;">Champagne drinken én dansen — het kan allemaal!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CHAMPAGNEHUIZEN -->
+<section class="section-white" id="huizen">
+    <div class="container">
+        <div class="section-title"><h2>Champagnehuizen</h2></div>
+
+        <!-- GROTE HUIZEN -->
+        <h4 class="sub-heading"><i class="fas fa-building me-2" style="color:var(--gold)"></i> Grote Huizen</h4>
+        <div class="tip-box mb-4">
+            <strong>Voordeel:</strong> Imposant, enorme kelders.&nbsp;
+            <strong>Nadeel:</strong> Tours zijn vaak lopende band en prijzig. Prijs: <strong>€35–€70</strong> incl. champagne.
+        </div>
+        <div class="row g-3 mb-5">
+            <div class="col-md-6">
+
+                <div class="house-card">
+                    <h5>Vranken Pommery <span class="badge-gold ms-1">Aanrader</span></h5>
+                    <p>Bijna een museum — prachtig imposant gebouw, enorme kelders vol kunst.</p>
+                    <div class="house-contact">
+                        <a href="tel:+33326616256" class="contact-link"><i class="fas fa-phone"></i> +33 3 26 61 62 56</a>
+                        <a href="mailto:visites@vrankenpommery.fr" class="contact-link"><i class="fas fa-envelope"></i> visites@vrankenpommery.fr</a>
+                        <a href="https://www.champagnepommery.com" target="_blank" class="contact-link"><i class="fas fa-globe"></i> champagnepommery.com</a>
+                    </div>
+                </div>
+
+                <div class="house-card">
+                    <h5>Ruinart <span class="badge-gold ms-1">Aanrader</span></h5>
+                    <p>Oudste champagnehuis ter wereld · Prachtig gebouw & tuinen · Terras · Blanc de Blancs 🥂</p>
+                    <div class="house-contact">
+                        <a href="tel:+33326775152" class="contact-link"><i class="fas fa-phone"></i> +33 3 26 77 51 52</a>
+                        <a href="mailto:visitesruinart@ruinart.com" class="contact-link"><i class="fas fa-envelope"></i> visitesruinart@ruinart.com</a>
+                        <a href="https://www.ruinart.com" target="_blank" class="contact-link"><i class="fas fa-globe"></i> ruinart.com</a>
+                    </div>
+                </div>
+
+                <div class="house-card">
+                    <h5>Taittinger</h5>
+                    <p>Indrukwekkende kalkgrotten als kelders — unieke beleving.</p>
+                    <div class="house-contact">
+                        <a href="tel:+33326854535" class="contact-link"><i class="fas fa-phone"></i> +33 3 26 85 45 35</a>
+                        <a href="mailto:visites@taittinger.fr" class="contact-link"><i class="fas fa-envelope"></i> visites@taittinger.fr</a>
+                        <a href="https://www.taittinger.com" target="_blank" class="contact-link"><i class="fas fa-globe"></i> taittinger.com</a>
+                    </div>
+                </div>
+
+                <div class="house-card">
+                    <h5>Veuve Clicquot</h5>
+                    <p>Terras waar je kunt eten. Mooi voor lunch na de tour.</p>
+                    <div class="house-contact">
+                        <a href="tel:+33326895390" class="contact-link"><i class="fas fa-phone"></i> +33 3 26 89 53 90</a>
+                        <a href="mailto:visitscenter@veuve-clicquot.fr" class="contact-link"><i class="fas fa-envelope"></i> visitscenter@veuve-clicquot.fr</a>
+                        <a href="https://www.veuveclicquot.com" target="_blank" class="contact-link"><i class="fas fa-globe"></i> veuveclicquot.com</a>
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-md-6">
+
+                <div class="house-card">
+                    <h5>Moët & Chandon</h5>
+                    <p>Het meest beroemde champagnehuis ter wereld. Centraal in Épernay.</p>
+                    <div class="house-contact">
+                        <a href="tel:+33326512000" class="contact-link"><i class="fas fa-phone"></i> +33 3 26 51 20 00</a>
+                        <a href="mailto:visites@moet.fr" class="contact-link"><i class="fas fa-envelope"></i> visites@moet.fr</a>
+                        <a href="https://www.moet.com" target="_blank" class="contact-link"><i class="fas fa-globe"></i> moet.com</a>
+                    </div>
+                </div>
+
+                <div class="house-card">
+                    <h5>Perrier-Jouët</h5>
+                    <p>Mooi terras, prachtig art nouveau decor in Épernay.</p>
+                    <div class="house-contact">
+                        <a href="tel:+33326533800" class="contact-link"><i class="fas fa-phone"></i> +33 3 26 53 38 00</a>
+                        <a href="mailto:contact@perrier-jouet.com" class="contact-link"><i class="fas fa-envelope"></i> contact@perrier-jouet.com</a>
+                        <a href="https://www.perrier-jouet.com" target="_blank" class="contact-link"><i class="fas fa-globe"></i> perrier-jouet.com</a>
+                    </div>
+                </div>
+
+                <div class="house-card">
+                    <h5>G.H. Mumm</h5>
+                    <p>Centraal in Reims, klassieke en toegankelijke tour.</p>
+                    <div class="house-contact">
+                        <a href="tel:+33326495970" class="contact-link"><i class="fas fa-phone"></i> +33 3 26 49 59 70</a>
+                        <a href="mailto:guides@mumm.com" class="contact-link"><i class="fas fa-envelope"></i> guides@mumm.com</a>
+                        <a href="https://www.mumm.com" target="_blank" class="contact-link"><i class="fas fa-globe"></i> mumm.com</a>
+                    </div>
+                </div>
+
+                <div class="house-card">
+                    <h5>Mercier</h5>
+                    <p>Met een treintje door de kelders — commercieel maar origineel uitje.</p>
+                    <div class="house-contact">
+                        <a href="tel:+33326512222" class="contact-link"><i class="fas fa-phone"></i> +33 3 26 51 22 22</a>
+                        <a href="mailto:visitescaves@champagnemercier.com" class="contact-link"><i class="fas fa-envelope"></i> visitescaves@champagnemercier.com</a>
+                        <a href="https://www.champagnemercier.com" target="_blank" class="contact-link"><i class="fas fa-globe"></i> champagnemercier.com</a>
+                    </div>
+                </div>
+
+                <div class="house-card">
+                    <h5>De Castellane</h5>
+                    <p>Gebouw met torentje · Indrukwekkende kelders · Onderdeel van Laurent-Perrier.</p>
+                    <div class="house-contact">
+                        <a href="tel:+33326511911" class="contact-link"><i class="fas fa-phone"></i> +33 3 26 51 19 11</a>
+                        <a href="mailto:visites@castellane.com" class="contact-link"><i class="fas fa-envelope"></i> visites@castellane.com</a>
+                        <a href="https://www.castellane.com" target="_blank" class="contact-link"><i class="fas fa-globe"></i> castellane.com</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- KLEINE HUIZEN -->
+        <h4 class="sub-heading"><i class="fas fa-home me-2" style="color:var(--mid-green)"></i> Kleine Huizen</h4>
+        <div class="tip-box mb-4">
+            <i class="fas fa-exclamation-circle" style="color:var(--gold)"></i>
+            Veel kleine huizen zijn <strong>dicht op zondag</strong> en soms 12:00–14:00.
+            <strong>Reserveer vooraf</strong> of bel even van tevoren!
+        </div>
+        <div class="row g-3 mb-5">
+            <div class="col-md-6">
+
+                <div class="house-card sm">
+                    <h5>Bouché Père et Fils — Pierry</h5>
+                    <p>Tour + Tasting · 10 Rue du Général de Gaulle, 51530 Pierry</p>
+                    <div class="house-contact">
+                        <a href="tel:+33326541244" class="contact-link"><i class="fas fa-phone"></i> +33 3 26 54 12 44</a>
+                        <a href="mailto:info@champagne-bouche.fr" class="contact-link"><i class="fas fa-envelope"></i> info@champagne-bouche.fr</a>
+                        <a href="https://www.champagne-bouche.fr" target="_blank" class="contact-link"><i class="fas fa-globe"></i> champagne-bouche.fr</a>
+                    </div>
+                </div>
+
+                <div class="house-card sm">
+                    <h5>Champagne Vollereaux — Pierry</h5>
+                    <p>Tour met 3 glazen · €17 · ca. 1 uur · Reserveren vereist</p>
+                    <div class="house-contact">
+                        <a href="tel:+33326540305" class="contact-link"><i class="fas fa-phone"></i> +33 3 26 54 03 05</a>
+                        <a href="mailto:contact@champagne-vollereaux.fr" class="contact-link"><i class="fas fa-envelope"></i> contact@champagne-vollereaux.fr</a>
+                        <a href="https://www.champagne-vollereaux.fr" target="_blank" class="contact-link"><i class="fas fa-globe"></i> champagne-vollereaux.fr</a>
+                    </div>
+                </div>
+
+                <div class="house-card sm">
+                    <h5>Château de Boursault <span class="badge-gold ms-1">Tip</span></h5>
+                    <p>Prachtig kasteel · Tour + tasting · 2 Rue Maurice Gilbert, 51480 Boursault</p>
+                    <div class="house-contact">
+                        <a href="tel:+33326584221" class="contact-link"><i class="fas fa-phone"></i> +33 3 26 58 42 21</a>
+                        <a href="mailto:info@champagnechateau.com" class="contact-link"><i class="fas fa-envelope"></i> info@champagnechateau.com</a>
+                        <a href="https://champagne-chateau-de-boursault.fr" target="_blank" class="contact-link"><i class="fas fa-globe"></i> champagne-chateau-de-boursault.fr</a>
+                    </div>
+                </div>
+
+                <div class="house-card sm">
+                    <h5>Champagne Le Gallais — Boursault</h5>
+                    <p>Prachtig kasteel, midden tussen de wijngaarden</p>
+                    <div class="house-contact">
+                        <a href="tel:+33766155681" class="contact-link"><i class="fas fa-phone"></i> +33 7 66 15 56 81</a>
+                        <a href="mailto:visit@champagnelegallais.com" class="contact-link"><i class="fas fa-envelope"></i> visit@champagnelegallais.com</a>
+                        <a href="https://www.champagnelegallais.com" target="_blank" class="contact-link"><i class="fas fa-globe"></i> champagnelegallais.com</a>
+                    </div>
+                </div>
+
+                <div class="house-card sm">
+                    <h5>Champagne Henri Giraud — Aÿ</h5>
+                    <p>Rijpt op houten vaten — uniek in de Champagne · 71 Blvd Charles de Gaulle, Aÿ</p>
+                    <div class="house-contact">
+                        <a href="tel:+33326551855" class="contact-link"><i class="fas fa-phone"></i> +33 3 26 55 18 55</a>
+                        <a href="mailto:boutique@champagne-giraud.com" class="contact-link"><i class="fas fa-envelope"></i> boutique@champagne-giraud.com</a>
+                        <a href="https://champagne-giraud.com" target="_blank" class="contact-link"><i class="fas fa-globe"></i> champagne-giraud.com</a>
+                    </div>
+                </div>
+
+                <div class="house-card sm">
+                    <h5>Champagne Gardet — Chigny-les-Roses</h5>
+                    <p>7 glazen · €35 · Geen eten · Reserveren verplicht · ~10 km van Reims</p>
+                    <div class="house-contact">
+                        <a href="tel:+33326034203" class="contact-link"><i class="fas fa-phone"></i> +33 3 26 03 42 03</a>
+                        <a href="https://www.champagne-gardet.com" target="_blank" class="contact-link"><i class="fas fa-globe"></i> champagne-gardet.com</a>
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-md-6">
+
+                <div class="house-card sm">
+                    <h5>Champagne Charles Mignon — Épernay</h5>
+                    <p>Tour + proeverij · 6–7 Rue Irène Joliot Curie, 51200 Épernay</p>
+                    <div class="house-contact">
+                        <a href="tel:+33326583333" class="contact-link"><i class="fas fa-phone"></i> +33 3 26 58 33 33</a>
+                        <a href="mailto:cm@champagne-mignon.fr" class="contact-link"><i class="fas fa-envelope"></i> cm@champagne-mignon.fr</a>
+                        <a href="https://www.champagne-mignon.fr" target="_blank" class="contact-link"><i class="fas fa-globe"></i> champagne-mignon.fr</a>
+                    </div>
+                </div>
+
+                <div class="house-card sm">
+                    <h5>Lucien Leblond — Chavot-Courcourt <span class="badge-green ms-1">Aanrader</span></h5>
+                    <p>Tour + proeverij · 26 Rue du Général Leclerc, 51530 Chavot-Courcourt</p>
+                    <div class="house-contact">
+                        <a href="tel:+33326540527" class="contact-link"><i class="fas fa-phone"></i> +33 3 26 54 05 27</a>
+                        <a href="tel:+33674197757" class="contact-link"><i class="fas fa-mobile"></i> +33 6 74 19 77 57</a>
+                        <a href="https://www.champagne-lucien-leblond.fr" target="_blank" class="contact-link"><i class="fas fa-globe"></i> champagne-lucien-leblond.fr</a>
+                    </div>
+                </div>
+
+                <div class="house-card sm">
+                    <h5>Champagne Guy Charbaut — Mareuil-sur-Aÿ</h5>
+                    <p>Tour + Tasting · 12 Rue du Pont, 51160 Mareuil-sur-Aÿ</p>
+                    <div class="house-contact">
+                        <a href="tel:+33326526059" class="contact-link"><i class="fas fa-phone"></i> +33 3 26 52 60 59</a>
+                        <a href="mailto:contact@champagne-guy-charbaut.com" class="contact-link"><i class="fas fa-envelope"></i> contact@champagne-guy-charbaut.com</a>
+                        <a href="https://www.champagne-guy-charbaut.com" target="_blank" class="contact-link"><i class="fas fa-globe"></i> champagne-guy-charbaut.com</a>
+                    </div>
+                </div>
+
+                <div class="house-card sm">
+                    <h5>Champagne G. Tribaut — Hautvillers</h5>
+                    <p>Geen tour, wel proeverij · 88 Rue d'Éguisheim, 51160 Hautvillers</p>
+                    <div class="house-contact">
+                        <a href="tel:+33326594057" class="contact-link"><i class="fas fa-phone"></i> +33 3 26 59 40 57</a>
+                        <a href="mailto:contact@champagne-tribaut-hautvillers.com" class="contact-link"><i class="fas fa-envelope"></i> contact@champagne-tribaut-hautvillers.com</a>
+                        <a href="https://www.champagne-tribaut-hautvillers.com" target="_blank" class="contact-link"><i class="fas fa-globe"></i> champagne-tribaut-hautvillers.com</a>
+                    </div>
+                </div>
+
+                <div class="house-card sm">
+                    <h5>Champagne J.M. Gobillard et Fils — Hautvillers</h5>
+                    <p>Geen tour, wel proeverij · 38 Rue de l'Église, 51160 Hautvillers</p>
+                    <div class="house-contact">
+                        <a href="tel:+33326510024" class="contact-link"><i class="fas fa-phone"></i> +33 3 26 51 00 24</a>
+                        <a href="mailto:contact@champagne-gobillard.com" class="contact-link"><i class="fas fa-envelope"></i> contact@champagne-gobillard.com</a>
+                        <a href="https://champagne-gobillard.com" target="_blank" class="contact-link"><i class="fas fa-globe"></i> champagne-gobillard.com</a>
+                    </div>
+                </div>
+
+                <div class="house-card sm">
+                    <h5>Champagne Juliette Pétret — Chouilly</h5>
+                    <p>Goede reviews · Bezoek enkel op afspraak · 36 Rue de Saint-Chamand, 51530 Chouilly</p>
+                    <div class="house-contact">
+                        <a href="tel:+33664948707" class="contact-link"><i class="fas fa-mobile"></i> +33 6 64 94 87 07</a>
+                        <a href="https://juliettepetret.fr" target="_blank" class="contact-link"><i class="fas fa-globe"></i> juliettepetret.fr</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ONTVANGEN TIPS -->
+        <h4 class="sub-heading"><i class="fas fa-star me-2" style="color:var(--gold)"></i> Ontvangen Tips van Anderen</h4>
+        <div class="row g-3 mt-1">
+
+            <div class="col-md-4">
+                <div class="house-card sm">
+                    <h5>Champagne Roualet — Champillon</h5>
+                    <p>Familiebedrijf · Bezoek op afspraak · 4 Rue Henri Martin, 51160 Champillon</p>
+                    <div class="house-contact">
+                        <a href="tel:+33326594645" class="contact-link"><i class="fas fa-phone"></i> +33 3 26 59 46 45</a>
+                        <a href="https://www.champagne-roualet.fr" target="_blank" class="contact-link"><i class="fas fa-globe"></i> champagne-roualet.fr</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="house-card sm">
+                    <h5>Château Boizel — Épernay</h5>
+                    <p>46 Avenue de Champagne, 51200 Épernay · Tour + tasting op afspraak</p>
+                    <div class="house-contact">
+                        <a href="tel:+33326552151" class="contact-link"><i class="fas fa-phone"></i> +33 3 26 55 21 51</a>
+                        <a href="mailto:visites@boizel.fr" class="contact-link"><i class="fas fa-envelope"></i> visites@boizel.fr</a>
+                        <a href="https://www.boizel.com" target="_blank" class="contact-link"><i class="fas fa-globe"></i> boizel.com</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="house-card sm">
+                    <h5>Trésors de Champagne — Reims</h5>
+                    <p>Boutique van 26 onafhankelijke producenten · 2 Rue Olivier Métra, bij de Halles Bouligrin</p>
+                    <div class="house-contact">
+                        <a href="tel:+33326482842" class="contact-link"><i class="fas fa-phone"></i> +33 3 26 48 28 42</a>
+                        <a href="mailto:contact@boutique-tresors-champagne.com" class="contact-link"><i class="fas fa-envelope"></i> contact@boutique-tresors-champagne.com</a>
+                        <a href="https://www.clubtresorsdechampagne.com" target="_blank" class="contact-link"><i class="fas fa-globe"></i> clubtresorsdechampagne.com</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="house-card sm">
+                    <h5>Champagne Jean Milan — Oger <span class="badge-green ms-1">Tip</span></h5>
+                    <p>Familiebedrijf uit 1864 · Côte des Blancs · 8 Rue d'Avize, 51190 Oger</p>
+                    <div class="house-contact">
+                        <a href="tel:+33326575009" class="contact-link"><i class="fas fa-phone"></i> +33 3 26 57 50 09</a>
+                        <a href="mailto:info@champagne-milan.com" class="contact-link"><i class="fas fa-envelope"></i> info@champagne-milan.com</a>
+                        <a href="https://www.champagne-milan.com" target="_blank" class="contact-link"><i class="fas fa-globe"></i> champagne-milan.com</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="house-card sm">
+                    <h5>Coöperatieve Oger — Côte des Blancs <span class="badge-green ms-1">Tip</span></h5>
+                    <p>Coöperatieve wijnmakers van Oger · 4 Rue du Fort, 51190 Oger · Bel vooraf om te bevestigen</p>
+                    <div class="house-contact">
+                        <a href="tel:+33326575337" class="contact-link"><i class="fas fa-phone"></i> +33 3 26 57 53 37</a>
+                        <a href="mailto:contact@coopcoteauxoger.fr" class="contact-link"><i class="fas fa-envelope"></i> contact@coopcoteauxoger.fr</a>
+                        <a href="https://www.union-champagne.fr/110-coteaux/" target="_blank" class="contact-link"><i class="fas fa-globe"></i> union-champagne.fr</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- RESERVEREN -->
+<section class="section-warm" id="reserveren">
+    <div class="container">
+        <div class="section-title"><h2>Reserveren & Contact</h2></div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-head"><i class="fas fa-calendar-check me-2"></i> Online Reserveren</div>
+                    <div class="card-body p-4">
+                        <p style="font-size:.88rem; color:#555; margin-bottom:1.2rem;">De meeste grote huizen hebben een online boekingssysteem op hun website.</p>
+                        <ul class="dot-list">
+                            <li>Zoek het huis op via Google of klik op het website-icoon hierboven</li>
+                            <li>Ga naar de officiële website</li>
+                            <li>Zoek naar <em>"Visites"</em> of <em>"Tours & Tastings"</em></li>
+                            <li>Kies datum, tijd en aantal personen</li>
+                            <li>Ontvang bevestiging per e-mail</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-head"><i class="fas fa-phone me-2"></i> Bellen of Mailen</div>
+                    <div class="card-body p-4">
+                        <p style="font-size:.88rem; color:#555;">Kleine huizen prefereren direct contact. Alle nummers en e-mails staan bij elk huis vermeld.</p>
+                        <div class="tip-box">
+                            <strong>Voorbeeld mail (Frans):</strong><br>
+                            <em style="font-size:.82rem; color:#666;">
+                                "Bonjour, nous sommes une famille de [X] personnes et souhaiterions réserver une visite pour le [datum]. Est-ce possible ?"
+                            </em>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-head"><i class="fas fa-lightbulb me-2"></i> Handige Tips</div>
+                    <div class="card-body p-4">
+                        <ul class="dot-list">
+                            <li>Reserveer <strong>minstens 1 week</strong> van tevoren</li>
+                            <li>Kleine huizen: altijd <strong>bellen of mailen</strong> vooraf</li>
+                            <li>Dicht op <strong>zondag</strong> en soms 12–14u</li>
+                            <li>Tours duren gemiddeld <strong>1–1,5 uur</strong></li>
+                            <li>Kleine proeverijen: vaak <strong>gratis/goedkoop</strong> bij flessen afnemen</li>
+                            <li>Neem <strong>cash mee</strong> bij kleine boeren</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>Gemaakt voor onze <span>Champagne Familietrip</span> 🥂</p>
+    <p style="opacity:.4; font-size:.75rem; margin-top:.3rem;">La Fermette Champenoise · Jonquery · Champagne, Frankrijk</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ── WEER ────────────────────────────────────────────────────────────────────
+async function loadWeather() {
+    try {
+        const res = await fetch(
+            'https://api.open-meteo.com/v1/forecast' +
+            '?latitude=49.2583&longitude=4.0317' +
+            '&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max' +
+            '&timezone=Europe%2FParis&forecast_days=7'
+        );
+        const d = await res.json();
+        const codes = {
+            0:{i:'☀️',l:'Helder'}, 1:{i:'🌤️',l:'Overwegend helder'},
+            2:{i:'⛅',l:'Wisselend'}, 3:{i:'☁️',l:'Bewolkt'},
+            45:{i:'🌫️',l:'Mist'}, 48:{i:'🌫️',l:'Mist'},
+            51:{i:'🌦️',l:'Motregen'}, 53:{i:'🌦️',l:'Motregen'},
+            55:{i:'🌧️',l:'Motregen'}, 61:{i:'🌧️',l:'Regen'},
+            63:{i:'🌧️',l:'Regen'}, 65:{i:'🌧️',l:'Zware regen'},
+            71:{i:'🌨️',l:'Sneeuw'}, 73:{i:'❄️',l:'Sneeuw'},
+            80:{i:'🌦️',l:'Buien'}, 81:{i:'🌧️',l:'Buien'},
+            95:{i:'⛈️',l:'Onweer'}
+        };
+        const days = ['Zo','Ma','Di','Wo','Do','Vr','Za'];
+        let html = '';
+        for (let i = 0; i < 7; i++) {
+            const date  = new Date(d.daily.time[i]);
+            const label = i === 0 ? 'Vandaag' : days[date.getDay()];
+            const w     = codes[d.daily.weathercode[i]] || {i:'🌡️',l:'?'};
+            const hi    = Math.round(d.daily.temperature_2m_max[i]);
+            const lo    = Math.round(d.daily.temperature_2m_min[i]);
+            const rain  = d.daily.precipitation_probability_max[i];
+            html += `
+              <div class="weather-day">
+                <div style="font-size:.7rem;opacity:.75;">${label}</div>
+                <div class="w-icon">${w.i}</div>
+                <div class="w-temp">${hi}°</div>
+                <div style="font-size:.7rem;opacity:.55;">${lo}°</div>
+                <div style="font-size:.65rem;opacity:.5;margin-top:.15rem;">💧${rain}%</div>
+              </div>`;
+        }
+        document.getElementById('w-loading').style.display = 'none';
+        const wd = document.getElementById('w-days');
+        wd.style.removeProperty('display');
+        wd.innerHTML = html;
+        document.getElementById('w-source').style.display = 'block';
+    } catch {
+        document.getElementById('w-loading').style.display = 'none';
+        document.getElementById('w-error').style.display   = 'block';
+    }
+}
+
+// ── AFSTAND ─────────────────────────────────────────────────────────────────
+const HOTEL = { lat: 49.1558, lon: 3.8389 };
+
+function haversine(lat1, lon1, lat2, lon2) {
+    const R = 6371, r = Math.PI / 180;
+    const dLat = (lat2 - lat1) * r, dLon = (lon2 - lon1) * r;
+    const a = Math.sin(dLat/2)**2 +
+              Math.cos(lat1*r) * Math.cos(lat2*r) * Math.sin(dLon/2)**2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function loadDistance() {
+    if (!navigator.geolocation) {
+        document.getElementById('dist-num').textContent  = '~280';
+        document.getElementById('dist-info').textContent = 'Schatting vanaf Amsterdam';
+        return;
+    }
+    navigator.geolocation.getCurrentPosition(
+        pos => {
+            const km = Math.round(haversine(pos.coords.latitude, pos.coords.longitude, HOTEL.lat, HOTEL.lon));
+            document.getElementById('dist-num').textContent  = km;
+            document.getElementById('dist-info').textContent = 'Hemelsbreed vanaf jouw locatie';
+        },
+        () => {
+            document.getElementById('dist-num').textContent  = '~280';
+            document.getElementById('dist-info').textContent = 'Locatie niet beschikbaar · schatting';
+        }
+    );
+}
+
+loadWeather();
+loadDistance();
+</script>
+</body>
+</html>
